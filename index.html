@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Aid Project – Final Report 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d3173a;--deep:#8f0c28;--pink:#ff7fa5;--blush:#ffe6ee;--rose:#fff4f7;--ink:#3a0f1a;--w:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--w);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+a{color:inherit}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--pink),var(--red));z-index:50}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:4px;background:#fffc;backdrop-filter:blur(10px);padding:6px;border-radius:40px;box-shadow:0 6px 24px #d3173a22;max-width:96vw;overflow-x:auto}
+nav a{text-decoration:none;font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:30px;white-space:nowrap;color:var(--deep);transition:.25s}
+nav a:hover{background:var(--red);color:#fff}
+section{padding:96px 6vw;position:relative}
+.wrap{max-width:1100px;margin:auto}
+h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--deep);margin-bottom:10px}
+.lead{max-width:60ch;color:#7a3a4a;margin-bottom:40px}
+.alt{background:linear-gradient(180deg,var(--rose),var(--blush))}
+/* hero */
+#hero{min-height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(circle at 20% 20%,var(--blush),transparent 55%),radial-gradient(circle at 85% 80%,#ffd0de,transparent 50%),#fff}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);animation:float 9s ease-in-out infinite}
+.b1{width:340px;height:340px;background:var(--pink);opacity:.25;top:-90px;right:-60px}
+.b2{width:220px;height:220px;background:var(--red);opacity:.15;bottom:6%;left:-50px;animation-delay:-3s}
+.b3{width:120px;height:120px;border:14px solid var(--pink);opacity:.5;top:22%;left:9%;animation-delay:-5s;background:none}
+@keyframes float{50%{transform:translateY(-34px) scale(1.06)}}
+.hero-in{position:relative;z-index:2;max-width:900px}
+.logos{display:flex;gap:14px;justify-content:center;align-items:center;margin-bottom:26px;flex-wrap:wrap}
+.logo{border:2px dashed var(--pink);border-radius:12px;padding:10px 16px;font-size:.78rem;color:var(--red);background:#fff;min-width:150px}
+.logo img{max-height:56px;display:block;margin:auto}
+.org{font-weight:700;color:var(--red)}
+h1{font-size:clamp(2.6rem,8vw,6rem);color:var(--deep);margin:10px 0 6px}
+h1 span{display:inline-block;background:linear-gradient(90deg,var(--red),var(--pink),var(--red));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub{font-size:1.15rem;color:#7a3a4a}
+.ecg{width:min(720px,92vw);height:90px;margin:28px auto 8px;display:block}
+.ecg path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out infinite}
+@keyframes draw{60%,100%{stroke-dashoffset:0}}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.chip{background:#fff;border:1.5px solid var(--pink);border-radius:30px;padding:6px 16px;font-size:.88rem}
+.chip b{color:var(--red)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.stat{background:#fff;border-radius:22px 22px 22px 4px;padding:26px 20px;border-left:6px solid var(--red);box-shadow:0 10px 30px #d3173a14;transition:transform .3s}
+.stat:nth-child(even){border-left-color:var(--pink);border-radius:22px 22px 4px 22px}
+.stat:hover{transform:rotate(-1.5deg) scale(1.04)}
+.stat .n{font-family:Fraunces,serif;font-size:2.8rem;font-weight:800;color:var(--red);line-height:1}
+.stat p{font-size:.9rem;margin-top:6px;color:#7a3a4a}
+/* timeline */
+.tl{position:relative;padding-left:46px}
+.tl:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--red),var(--pink));transform-origin:top;transform:scaleY(var(--p,0))}
+.q{position:relative;background:#fff;border-radius:20px;padding:26px;margin-bottom:30px;box-shadow:0 10px 30px #d3173a14}
+.q:before{content:"";position:absolute;left:-40px;top:30px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--red)}
+.q.on:before{animation:pulse 1.6s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #ff7fa544}}
+.q h3{font-size:1.5rem;color:var(--red)}
+.q .tag{font-size:.85rem;color:#a56;margin-bottom:8px}
+.q ul{padding-left:18px;margin:8px 0 16px}
+.q li{margin:3px 0}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 26px #d3173a12;border-top:5px solid var(--pink);transition:.3s}
+.card:hover{border-top-color:var(--red);transform:translateY(-6px)}
+.card h3{font-size:1.2rem;color:var(--deep);margin-bottom:6px}
+.card .big{font-family:Fraunces,serif;color:var(--red);font-weight:800;font-size:1.05rem}
+.card small{display:block;color:#a56;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px}
+h3.col{font-size:1.7rem;color:var(--red);margin-bottom:16px}
+/* bars */
+.bars .row{display:grid;grid-template-columns:60px 1fr 90px;gap:12px;align-items:center;margin:14px 0}
+.track{background:var(--blush);border-radius:20px;height:26px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--red));transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.donut{width:180px;height:180px;border-radius:50%;margin:10px auto;background:conic-gradient(var(--red) calc(var(--v,0)*1%),var(--blush) 0);display:grid;place-items:center;transition:--v 1s}
+.donut div{width:130px;height:130px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:1.8rem;color:var(--red)}
+/* media */
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.m{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--rose)}
+.m img,.m video,.m iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.m.empty{border:2px dashed var(--pink);display:grid;place-items:center;text-align:center;font-size:.82rem;color:var(--red);padding:10px;background:repeating-linear-gradient(45deg,#fff,#fff 10px,var(--rose) 10px,var(--rose) 20px)}
+.m.empty b{display:block;font-size:1rem}
+.m.wide{aspect-ratio:16/9}
+.m.abs{aspect-ratio:auto;background:#fff}.m.abs img{height:auto;object-fit:contain}
+/* evidence */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font:700 .9rem "Nunito Sans",sans-serif;border:2px solid var(--pink);background:#fff;color:var(--deep);padding:10px 18px;border-radius:30px;cursor:pointer;transition:.25s}
+.tabs button:hover{background:var(--blush)}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.05)}
+.ev{animation:swap .5s}
+@keyframes swap{from{opacity:0;transform:translateX(24px)}}
+.ev h3{font-size:1.7rem;color:var(--red);margin-bottom:10px}
+.pp{margin:14px 0}
+.pp b{display:block;margin-bottom:4px}
+.pp .l{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center;margin:4px 0;font-size:.9rem}
+.fill.pre{background:#e3bccb}
+.rowx{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--pink)}
+.rowx span:last-child{font-family:Fraunces,serif;font-weight:800;color:var(--red);white-space:nowrap}
+.rowx i{color:#b88;font-style:normal;font-weight:400;margin-right:6px}
+.cd{background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 30px #d3173a14}
+svg.ch{width:100%;height:auto}
+svg.ch text{font:12px "Nunito Sans",sans-serif;fill:#7a3a4a}
+.ln{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-out}
+.dt{opacity:0;transition:opacity .4s 1.6s}
+.go .ln{stroke-dashoffset:0}.go .dt{opacity:1}
+.notes{padding-left:18px;margin-top:12px}.notes li{margin:5px 0}
+.hot{background:linear-gradient(135deg,var(--red),#ff5c87);color:#fff;border-radius:26px;padding:26px;text-align:center}
+.hot .n{font-family:Fraunces,serif;font-size:5rem;font-weight:800;line-height:1}
+.apr{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;font-size:.9rem;margin:10px 0}
+.apr .track{height:14px;margin-top:4px}
+.fill.pro{background:linear-gradient(90deg,#9ad8c0,#3aa987)}
+.pri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.pri div{background:#fff;border-left:5px solid var(--red);border-radius:14px;padding:14px;font-weight:700;color:var(--deep)}
+.ring{--v:0;width:120px;height:120px;border-radius:50%;margin:8px auto;background:conic-gradient(var(--red) calc(var(--v)*1%),var(--blush) 0);display:grid;place-items:center}
+.ring div{width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 1.5rem Fraunces,serif;color:var(--red)}
+/* slider */
+.media.sl{display:block;position:relative}
+.sl .trk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px}
+.sl .trk::-webkit-scrollbar{display:none}
+.sl .m{flex:0 0 min(82%,340px);scroll-snap-align:start}
+.sl.full .m{flex:0 0 100%}
+.sb{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:#fffe;color:var(--red);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px #0003;z-index:3;transition:.2s}
+.sb:hover{background:var(--red);color:#fff}.pv{left:6px}.nx{right:6px}
+/* before / after rows */
+.ba{margin-top:34px}
+.rowlab{font-size:1.5rem;margin-bottom:4px;display:flex;align-items:center;gap:10px;color:var(--red)}
+.rowlab:before{content:"";width:34px;height:6px;border-radius:6px;background:var(--pink)}
+.rowlab.after{color:#2a8a6b}.rowlab.after:before{background:#3aa987}
+/* closing */
+#end{background:linear-gradient(135deg,var(--deep),var(--red) 60%,#ff5c87);color:#fff;text-align:center}
+#end h2{color:#fff}
+#end .lead{color:#ffe6ee;margin-inline:auto}
+#end .m.empty{background:#ffffff14;border-color:#fff8;color:#fff}
+.pend li{margin:6px 0}
+footer{text-align:center;padding:26px;font-size:.85rem;color:#a56}
+.rv{opacity:0;transform:scale(.96) translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:600px){section{padding:76px 5vw}.bars .row{grid-template-columns:44px 1fr 70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ecg path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><a href="#hero">Start</a><a href="#numbers">Impact</a><a href="#story">Story</a><a href="#empowerment">Women</a><a href="#quarters">Quarters</a><a href="#infra">Facilities</a><a href="#reach">Reach</a><a href="#evidence">Evidence</a><a href="#lessons">Lessons</a><a href="#inside">Inside view</a><a href="#end">Documentary</a></nav>
+
+<section id="hero">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="hero-in">
+<div class="logos">
+<div class="logo" data-logo="srcs">Sudanese Red Crescent logo<br>(add link in MEDIA.logoSRCS)</div>
+<div class="logo" data-logo="src">Swedish Red Cross logo<br>(add link in MEDIA.logoSwedish)</div>
+</div>
+<p class="org">Sudanese Red Crescent Society · Northern State Branch</p>
+<h1>Music Aid <span>Final Report</span></h1>
+<p class="sub">Enhancing Maternal and Newborn Health · Supported by Swedish Red Cross</p>
+<svg class="ecg" viewBox="0 0 720 90"><path d="M0 50 H230 L255 50 L272 14 L295 82 L318 30 L335 50 H470 L490 50 L506 22 L526 70 L544 50 H720"/></svg>
+<div class="meta">
+<span class="chip"><b>Where</b> Dongola &amp; Al-Burgaig, Northern State</span>
+<span class="chip"><b>Period</b> 1 Jan – 31 Dec 2026</span>
+<span class="chip"><b>Prepared by</b> Thoraya Sidahmed, Project Health Officer</span>
+<span class="chip"><b>Date</b> 19/12/2026</span>
+</div>
+<div class="media" data-slot="hero" style="max-width:640px;margin:26px auto 0"></div>
+</div>
+</section>
+
+<section id="numbers" class="alt"><div class="wrap">
+<h2 class="rv">2026 in numbers</h2>
+<p class="lead rv">From start-up to full implementation, consolidation and final evaluation, working with the State Ministry of Health (SMoH).</p>
+<div class="stats" id="stats"></div>
+<div class="media" data-slot="highlights"></div>
+</div></section>
+
+<section id="story"><div class="wrap">
+<h2 class="rv">Success story: 200 referrals became 230 insured families</h2>
+<p class="lead rv">A budget first planned for 200 individual referrals was turned into annual health insurance cover for 230+ families, more than 1,000 beneficiaries.</p>
+<div class="media" data-slot="successStory" style="max-width:960px;margin:24px auto 0"></div>
+<div class="stats" style="margin-top:40px">
+<div class="stat rv"><div class="n" data-to="230">0</div><p>families insured (NHIF)</p></div>
+<div class="stat rv"><div class="n" data-to="1150">0</div><p>beneficiaries, about 1,150 people</p></div>
+<div class="stat rv"><div class="n" data-to="292">0</div><p>participants trained</p></div>
+<div class="stat rv"><div class="n" data-to="21">0</div><p>facilities assessed</p></div>
+<div class="stat rv"><div class="n" data-to="7">0</div><p>facilities and sites upgraded</p></div>
+<div class="stat rv"><div class="n" data-to="300">0</div><p>dignity kits distributed</p></div>
+</div>
+</div></section>
+
+<section id="empowerment" class="alt"><div class="wrap">
+<h2 class="rv">Success story: women’s economic empowerment</h2>
+<p class="lead rv">Socioeconomic workshops gave women a space to build skills and strengthen their economic standing: 52 women took part across the first three workshops, and a fourth was held in November.</p>
+<div class="media" data-slot="empowermentStory" style="max-width:960px;margin:24px auto 0"></div>
+<div class="stats" style="margin-top:40px">
+<div class="stat rv"><div class="n" data-to="4">0</div><p>socioeconomic workshops</p></div>
+<div class="stat rv"><div class="n" data-to="52">0</div><p>women across the first three workshops</p></div>
+</div>
+</div></section>
+
+<section id="quarters"><div class="wrap">
+<h2 class="rv">The year, quarter by quarter</h2>
+<p class="lead rv">Two outcomes guided the work: stronger maternal, newborn and child health facilities (Outcome 1) and better community knowledge and access (Outcome 2).</p>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section id="infra"><div class="wrap">
+<h2 class="rv">Seven facilities, rebuilt and equipped</h2>
+<p class="lead rv">Delivery units, neonatal care rooms, an immunization room, toilets and sanitation works.</p>
+<div class="grid" id="fac"></div>
+<div class="ba rv"><h3 class="rowlab before">Before</h3><div class="media" data-slot="infraBefore" style="margin-top:8px"></div></div>
+<div class="ba rv"><h3 class="rowlab after">After</h3><div class="media" data-slot="infraAfter" style="margin-top:8px"></div></div>
+<div class="media" data-slot="infraVideo" style="max-width:960px;margin:40px auto 0"></div>
+</div></section>
+
+<section id="reach" class="alt"><div class="wrap">
+<h2 class="rv">About 24,800 direct contacts</h2>
+<p class="lead rv">Sum of the quarterly figures as reported. Q1 is a minimum (7,336+), Q4 is estimated. Contacts are not unique individuals.</p>
+<div class="two">
+<div class="bars" id="bars"></div>
+<div style="text-align:center"><div class="donut" id="don"><div>60%</div></div><p>Women were the majority reached: 60.4% of direct beneficiaries in Q2 and an estimated 64.8% in Q4. 1,106 men were reached in March alone.</p></div>
+</div>
+<div class="grid" style="margin-top:34px">
+<div class="card"><h3>Accountability</h3><p>Volunteers trained on consent, PSEA and feedback; complaints boxes reviewed in the field; two complaints in August documented; a Participatory Project Review workshop with about 20 stakeholders.</p></div>
+<div class="card"><h3>Partners</h3><p>SMoH and PHC administration (MoU 16 Jan), National Health Insurance Fund (contract 10 Apr), Duaash Drama Group (15 Apr), HAC and camp management, consultant Dr Hassan Abdulnabi.</p></div>
+</div>
+</div></section>
+
+<section id="evidence" class="alt"><div class="wrap">
+<h2 class="rv">What the studies found</h2>
+<p class="lead rv">Pre/post surveys (February → November 2026) and a childbirth mistreatment survey. Pick a study to see its results animate.</p>
+<div class="tabs" id="tabs"></div>
+<div id="evb"></div>
+<div class="media" data-slot="abstractStaff" id="evslot" style="margin-top:24px"></div>
+</div></section>
+
+<section id="lessons"><div class="wrap">
+<h2 class="rv">Lessons and the way forward</h2>
+<div class="two" style="margin-top:30px">
+<div><h3 class="col rv">Challenges</h3><div class="grid" style="grid-template-columns:1fr" id="ch"></div></div>
+<div><h3 class="col rv">Recommendations</h3><div class="grid" style="grid-template-columns:1fr" id="rec"></div></div>
+</div>
+<div class="card rv pend" style="margin-top:34px;border-top-color:var(--red)"><h3>Pending at project close</h3>
+<ul style="padding-left:18px"><li>Final evaluation report is in draft and needs consolidation with verified field records (about 125 questionnaires, four FGDs and 10–15 field visits are provisional).</li><li>Publication payments for the six accepted manuscripts are to be completed or clarified with HQ.</li><li>Utilization and maintenance of handed-over facilities should keep being monitored.</li></ul></div>
+</div></section>
+
+<section id="inside" class="alt"><div class="wrap">
+<h2 class="rv">The Project from an inside view</h2>
+<div class="media" data-slot="insideView" style="max-width:960px;margin:24px auto 0"></div>
+</div></section>
+
+<section id="end"><div class="wrap">
+<h2 class="rv">Conclusion</h2>
+<p class="lead rv">The project delivered measurable gains in workforce skills, supplies, financial access to care, facility infrastructure and community awareness for maternal and newborn health. Child health, budget balance, emergency capacity and national coordination should guide any continuation.</p>
+<h3 style="margin:30px 0 4px">Final documentary</h3>
+<div class="media" data-slot="documentary" style="max-width:820px;margin:14px auto 0;grid-template-columns:1fr"></div>
+</div></section>
+<footer>Sudanese Red Crescent Society – Northern State Branch · Music Aid Project 2025–2026</footer>
+
+<script>
+/* ===== ADD YOUR LINKS HERE =====
+ Each list takes image links (.jpg .png .webp), video files (.mp4 .webm),
+ or YouTube / Vimeo links. Leave a list empty [] to keep the placeholder. */
+const MEDIA={
+ logoSRCS:"https://drive.google.com/file/d/1jGDy64KLfxla4AOFefd_Rz4G_l3MD8hZ/view",
+ logoSwedish:"https://drive.google.com/file/d/1A1jPsEH1dDTg05NIeurdkJbZjM1EdGKo/view",
+ hero:["https://drive.google.com/file/d/14u01-yZOX0XwMOY4stqJoSLeLIZVOmbf/view"],
+ highlights:["https://drive.google.com/file/d/1sHoNqYIN-Y2nrOdf5H86WzDlVJWbKXRm/view",
+  "https://drive.google.com/file/d/1oTGX64N5zSHyBsqpcccWchy5mKjTjJ3b/view",
+  "https://drive.google.com/file/d/1aoB4Ilg3BbjYP9GkxsMZlUtobAhHvKbB/view",
+  "https://drive.google.com/file/d/1yUZiVRd2dyaS6FEoFoE7OzbD_6nCOqH_/view",
+  "https://drive.google.com/file/d/1GQbqgASok-lF4FzoO8DnmCkvkNGleuId/view",
+  "https://drive.google.com/file/d/16S74UrAvTGzEoufcR6wgp0XWOtbKmp3A/view"],
+ q1:["https://drive.google.com/file/d/1BqpiMR5_gA8jGxhMUjZqL0yq__NdO8ku/view",
+  "https://drive.google.com/file/d/1n79_mdpVYITMghQZipkv-_KX91jiblSJ/view",
+  "https://drive.google.com/file/d/1Vp6EbU-CmqKfWf94HDNkQyAif_tGmS3C/view",
+  "https://drive.google.com/file/d/1X6VoMxqQkr58br7OWj_qlMXggue5HUtN/view",
+  "https://drive.google.com/file/d/1klBK_Nbhv2GHVGFe-wiEOAZHJ6wFfJo-/view"],
+ q2:["https://drive.google.com/file/d/1DtGqnyKQDCiygG9tG32rDwj-XiW7EMjP/view",
+  "https://drive.google.com/file/d/1bxmOW_rP-L17qjhlRpn_x--d8syxWCC1/view",
+  "https://drive.google.com/file/d/17yvAKLNVt6I9uIBh-04J1UMf3S64k626/view",
+  "https://drive.google.com/file/d/1XuGm3Jx2OvhYaGhTps4QSIo6gIdLsmEw/view",
+  "https://drive.google.com/file/d/1FvKsmoE5-bb0zqitWyNb82-wZa_o7UC1/view"],
+ q3:["https://drive.google.com/file/d/1_AkLoxmoxYWlmQYCUAXFP1QzsUshyLT4/view",
+  "https://drive.google.com/file/d/1jSeDSexYi9kentIFt04jOX-jywxDHP9g/view",
+  "https://drive.google.com/file/d/1oCOViwU2Uobij9WKsFaw_nU42ITZZKk7/view",
+  "https://drive.google.com/file/d/1kAdzx1Caq-x2Vis2sUIJGdvoNZWN5dEm/view",
+  "https://drive.google.com/file/d/1um9AEhZevDA2W5iG-4iE0dVQbmEeggHL/view",
+  "https://drive.google.com/file/d/1dMenNHJJxv-T8_gmiDbO1X3X6vNuYf7a/view",
+  "https://drive.google.com/file/d/1YSgZYVjUmn4D6tbF41es2kWxKluq8Q9m/view"],
+ q4:["https://drive.google.com/file/d/15zRYjnb4OPcaqvGFGPINL95YjOhtOx0i/view",
+  "https://drive.google.com/file/d/1zTAjGGH_NsOAiX06QuzS9tGGi-e3dJO2/view",
+  "https://drive.google.com/file/d/1pHu71fyQO2EXXm457LEzcsQg2hT2skWK/view",
+  "https://drive.google.com/file/d/1uBjbKVQtTkhCtrrcY9PNDw7vbmUGROzX/view",
+  "https://drive.google.com/file/d/1rFQqyzFHsis7llqAZd2pTqIpTBS27h4j/view"],
+ infraBefore:["https://drive.google.com/file/d/1g66u_AghqUo-CSOeulN2tiKaAQXFws3u/view",
+  "https://drive.google.com/file/d/1_214caDO8qoCQipJ0xUe33ZzDToMyuIo/view",
+  "https://drive.google.com/file/d/1txd8EGnhpVw4LCVBVz909JFJALVBSa8d/view",
+  "https://drive.google.com/file/d/1h4NMPWaD7oorC1vvq43G-5SHGp-5CpP9/view"],
+ infraAfter:["https://drive.google.com/file/d/1bISpllExlqqEEa_TkaHD-7gq-P7YUcl6/view",
+  "https://drive.google.com/file/d/15wSGYNM9YFDr_DS8QaNa7fFFNNEIR-tH/view",
+  "https://drive.google.com/file/d/15xXX-rU_L3kDUn1NMOzb4h3UfJ8v5-_H/view",
+  "https://drive.google.com/file/d/1rFQqyzFHsis7llqAZd2pTqIpTBS27h4j/view"],
+ infraVideo:["https://drive.google.com/file/d/1ylny09nDWtDdI9IKZy32KgCWzYsM2uDF/view"],
+ successStory:["https://drive.google.com/file/d/1cV_ONhDw1611k-4Va8a-HmvGSMc8c13c/view"],
+ empowermentStory:["https://drive.google.com/file/d/14a41RIoI6h9dyMZ-EoDs-R5n9aAI3Cdc/view"],
+ insideView:["https://drive.google.com/file/d/1gnDAravmJwvfMxKPwrxCkJ9jQ4kn6yt-/view"],
+ documentary:["https://drive.google.com/file/d/1Q0oN9FMGPUU_af2eChg8kfSIcT7hfiyD/view"],
+ abstractStaff:["https://drive.google.com/file/d/177mxhHryHEfV_f0PZ0ovEaPUyPhbYVEr/view"],
+ abstractCommunity:["https://drive.google.com/file/d/141qC5tkaAZ-UqwmCblc7DkWY0N5bV3PL/view"],
+ abstractVolunteers:["https://drive.google.com/file/d/1pc94cI9WmF6gwnvdABtrllicR7Jve-Jo/view"],
+ abstractMistreatment:["https://drive.google.com/file/d/1hJ-_STX42qqlR4ZISKe6AomgmKlEZ4tD/view",
+  "https://drive.google.com/file/d/1cpusCp6KY1EbOMXMAaWaKPhDt-YnDJiW/view"],
+ training:[], community:[]
+};
+
+/* ================================ */
+
+const LABELS={hero:"Opening video or photo",highlights:"Project highlight photos",q1:"Q1 photos / video",q2:"Q2 photos / video",q3:"Q3 photos / video",q4:"Q4 photos / video",training:"Training photos",community:"Community outreach photos",infraBefore:"Facility photos: BEFORE",infraAfter:"Facility photos: AFTER",infraVideo:"Facilities video link",empowermentStory:"Women’s empowerment story: video link",insideView:"Inside-view video link",documentary:"Final documentary video link",successStory:"Success-story video link",abstractStaff:"Original graphical abstract: facility staff",abstractCommunity:"Original graphical abstract: community",abstractVolunteers:"Original graphical abstract: volunteers",abstractMistreatment:"Original infographic: mistreatment survey"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/"/g,"&quot;");
+const gid=u=>{const m=String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);return m&&m[1]};
+const thumb=(u,w)=>{const i=gid(u);return i?`https://drive.google.com/thumbnail?id=${i}&sz=w${w||1600}`:u};
+function tile(u,k){
+ const d=gid(u);
+ if(d&&/^abstract/.test(k||""))return `<div class="m abs"><img src="${thumb(u,2000)}" alt="" loading="lazy"></div>`;
+ if(d)return `<div class="m"><iframe src="https://drive.google.com/file/d/${d}/preview" allow="autoplay;fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+ let y=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/),v=u.match(/vimeo\.com\/(\d+)/);
+ if(y)return `<div class="m"><iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+ if(v)return `<div class="m"><iframe src="https://player.vimeo.com/video/${v[1]}" allowfullscreen loading="lazy"></iframe></div>`;
+ if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return `<div class="m"><video src="${esc(u)}" controls preload="metadata"></video></div>`;
+ return `<div class="m"><img src="${esc(u)}" alt="" loading="lazy"></div>`;
+}
+function fillSlots(){
+ document.querySelectorAll("[data-slot]").forEach(el=>{
+  const k=el.dataset.slot,list=MEDIA[k]||[];
+  const full=["hero","documentary","successStory","empowermentStory","infraVideo","insideView"].includes(k)||/^abstract/.test(k),n=full?1:3;
+  const html=list.length?list.map(u=>tile(u,k)).join(""):Array(n).fill(`<div class="m empty ${full?"wide":""}"><div><b>${LABELS[k]||"Media"}</b>Paste links in MEDIA.${k}</div></div>`).join("");
+  const num=list.length||n;
+  el.classList.add("sl");el.classList.toggle("full",full);el.classList.toggle("auto",!full&&num>1);
+  el.innerHTML=`<div class="trk">${html}</div>`+(num>1?`<button class="sb pv" aria-label="Previous">‹</button><button class="sb nx" aria-label="Next">›</button>`:"");
+ });
+ [["srcs","logoSRCS"],["src","logoSwedish"]].forEach(([a,k])=>{
+  const e=document.querySelector(`[data-logo=${a}]`);
+  if(MEDIA[k]){e.style.border="none";e.innerHTML=`<img src="${thumb(MEDIA[k],600)}" alt="">`}
+ });
+}
+
+const STATS=[[292,"participants trained, Q1–Q3"],[21,"health facilities assessed"],[35,"PHC packages distributed"],[50,"midwifery kits distributed"],[300,"female dignity kits"],[230,"families insured (about 1,150 people)"],[36,"PLA group sessions"],[6,"scientific manuscripts accepted"]];
+$("#stats").innerHTML=STATS.map(s=>`<div class="stat rv"><div class="n" data-to="${s[0]}">0</div><p>${s[1]}</p></div>`).join("");
+
+const Q=[
+["Q1 · Jan–Mar","Start-up and foundations",["MoU signed with SMoH on 16 January","21 facilities assessed with a 55-criteria tool; findings validated 5 February","70 health workers and volunteers trained","35 PHC packages and 50 midwifery kits distributed","652 home visits (target 400), 118 public lectures (target 80), 51 FGDs (target 25)","KAP fieldwork: 718 respondents"],"q1"],
+["Q2 · Apr–Jun","Capacity building and access to care",["230 families enrolled in health insurance","MISP training (40) and SGBV clinical training (40)","IPC supplies delivered; 300 dignity kits procured","40 volunteers trained in safeguarding and SBC/PLA; 40 on referral guidelines","20 data collectors trained; Duaash Drama Group contracted"],"q2"],
+["Q3 · Jul–Sep","Community mobilization",["300 dignity kits distributed in July","20 PLA facilitators trained, plus 22 in an Al-Burgaig refresher","All 36 PLA group sessions completed","SGBV media and drama campaigns","KAP and community data collection reports completed","Latrine built at Kaltous Health Centre"],"q3"],
+["Q4 · Oct–Dec","Consolidation and final evaluation",["Four women’s empowerment workshops by November","Analysis of three KAP studies; six manuscripts accepted","PHC and neonatal nursery monitoring","Four facilities handed over or inaugurated in December","Final evaluation and PPR workshop conducted"],"q4"]];
+$("#tl").innerHTML=Q.map(q=>`<div class="q rv"><h3>${q[0]}</h3><div class="tag">${q[1]}</div><ul>${q[2].map(i=>`<li>${i}</li>`).join("")}</ul><div class="media" data-slot="${q[3]}"></div></div>`).join("");
+
+
+const F=[["Dongola Maternity Hospital","Immunization room rehabilitated","April 2026","500+ children served monthly."],["Dongola Maternity Hospital","Sanitation system rehabilitated","April 2026","Main specialized maternal and child hospital; referrals from all seven localities (about one million people)."],["Al Eskan PHC unit","Rehabilitation","Q1 2026","Handed over with a maintenance plan and monthly monitoring."],["Kaltous Health Centre","Toilets and maintenance","","The centre had no toilets; patients used the mosque’s facilities."],["Benna Island North Health Centre","New delivery unit","Inaugurated 17 Dec","Women used to cross the river, travel to Dongola days early, or give birth at home."],["Qaranti Health Centre, Al-Burgaig","Delivery unit rehabilitated and equipped","Inaugurated 17 Dec","Serves five villages and 35,000+ people."],["Dongola Specialized Hospital","Neonatal care rooms rehabilitated","Handed over 18 Dec","Major referral facility for five of seven localities."]];
+$("#fac").innerHTML=F.map(f=>`<div class="card rv"><h3>${f[0]}</h3><div class="big">${f[1]}</div><p>${f[3]}</p>${f[2]?`<small>${f[2]}</small>`:""}</div>`).join("");
+
+const R=[["Q1",7336,"7,336+"],["Q2",1105,"1,105"],["Q3",15512,"15,512"],["Q4",852,"852 est."]];
+$("#bars").innerHTML=R.map(r=>`<div class="row"><b>${r[0]}</b><div class="track"><div class="fill" data-w="${r[1]/15512*100}"></div></div><span>${r[2]}</span></div>`).join("")+`<p style="margin-top:14px;font-size:.9rem;color:#7a3a4a">Q2 also includes about 1,150 indirect beneficiaries through health insurance.</p>`;
+
+const CH=["Unclear roles between Health Officer and Field Officer at launch","Limited national-level follow-up on reports","Late salaries and delayed activity budgets","Budget allocation not proportional to activity scale","Running costs too low as prices rose","No dedicated project vehicle"];
+const RC=["Strengthen the child health component","Prioritize equipment, supplies and infrastructure over predefined trainings","Reserve a contingency budget for emergencies","Appoint a full-time National Coordinator with clear reporting"];
+$("#ch").innerHTML=CH.map((c,i)=>`<div class="card rv" style="padding:16px"><b style="color:var(--red)">${i+1}.</b> ${c}</div>`).join("");
+$("#rec").innerHTML=RC.map((c,i)=>`<div class="card rv" style="padding:16px;border-top-color:var(--red)"><b style="color:var(--red)">${i+1}.</b> ${c}</div>`).join("");
+
+
+/* ===== evidence ===== */
+const pc=v=>v+"%";
+function chart(c){
+ const W=460,H=270,l=44,r=16,t=14,b=46,y=v=>t+(c.max-v)/(c.max-c.min)*(H-t-b),x=i=>l+(i+.5)*(W-l-r)/c.x.length;
+ let g="";for(let v=c.min;v<=c.max;v+=20)g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#f4d3dd"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ c.x.forEach((q,i)=>g+=`<text x="${x(i)}" y="${H-24}" text-anchor="middle">${q[0]}</text><text x="${x(i)}" y="${H-10}" text-anchor="middle">${q[1]||""}</text>`);
+ c.s.forEach((s,k)=>{g+=`<path class="ln" pathLength="1" stroke="${s[1]}" d="M${s[2].map((v,i)=>x(i)+","+y(v)).join("L")}"/>`+s[2].map((v,i)=>`<circle class="dt" cx="${x(i)}" cy="${y(v)}" r="5" fill="${s[1]}"/>`).join("")+`<rect x="${W-130}" y="${16+k*20}" width="12" height="12" rx="3" fill="${s[1]}"/><text x="${W-112}" y="${26+k*20}">${s[0]}</text>`});
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}<text x="${(W+l)/2}" y="${H+2}" text-anchor="middle" style="font-weight:700">${c.xt}</text></svg>`;
+}
+const EV=[
+{tab:"Facility staff",title:"Tool A · Facility staff",chips:["260 staff (130 pre + 130 post)","Same 14 facilities in both rounds","Midwives, nurses, doctors, other providers"],int:"Staff training, supervision, supplies, facility upgrades",
+ bars:[["Knowledge score",51.2,73],["Attitude score",67.2,81.7],["Practice score",42.5,70.4]],
+ rows:[["Names all three pregnancy danger signs",25,64],["Correct emergency referral steps",45,65],["Practises standard IPC during delivery",45,77],["Midwifery kits available",25,75]],
+ big:[["14 / 14","facilities improved in knowledge"],["13 / 14","facilities improved in supplies"],["3 → 13","of 14 facilities with 3+ of 4 supplies"]],
+ notes:["No change in motivation to learn, intention to stay, or rate of emergency referral."],slot:"abstractStaff"},
+{tab:"Community",title:"Tool B · Community survey",chips:["2,300 respondents (1,150 pre + 1,150 post)","22 clusters: 12 Dongola, 10 Al-Burgaig","Host, IDP and refugee; 72% women"],int:"Training, PLA groups, volunteer visits, campaigns",
+ bars:[["Knowledge score",27.9,53.4],["Attitude score",56.8,73.7],["Practice score (women ever pregnant)",48.5,64.1]],
+ rows:[["Names 2+ pregnancy danger signs",34,71],["Can describe a PLA women’s group",8,47],["Received postnatal care",32,57],["Delivered in a health facility",68,77]],
+ chart:{x:[["0"],["1"],["2"],["3"]],xt:"Project channels reaching respondent (of 3)",min:20,max:100,s:[["Knowledge","#d3173a",[35,47,60,76]],["Attitude","#ff7fa5",[63,71,78,82]]]},ct:"Dose-response (post survey). Points read from the graphical abstract.",
+ notes:["Each extra project channel: +10.8 knowledge points (95% CI 9.8 to 11.7).","Knowledge gain: Dongola +27.9 vs Al-Burgaig +22.2; women +28.0 vs men +20.2.","Similar gains for host (+25.7), IDP (+25.4) and refugee (+23.4) groups."],slot:"abstractCommunity"},
+{tab:"Volunteers",title:"Tool C · Volunteers and PLA",chips:["196 respondents (98 pre + 98 post)","SRCS volunteers, promoters, community midwives, PLA facilitators","PLA facilitators: 5% → 24% of sample"],int:"Referral, SGBV and RCRC-principles training; PLA group support",
+ bars:[["Knowledge score",48.4,85.3],["Practice score",14,57.9],["High-confidence score",32.1,77]],
+ rows:[["Trained on referral guidelines",23,87],["Referred a woman in last 3 months",29,71],["Supported a PLA women’s group",12,62],["Supported 3+ PLA meetings in last 3 months",4,50]],
+ chart:{x:[["1","n=10"],["2","n=36"],["3","n=52"]],xt:"Core trainings completed",min:20,max:100,s:[["Knowledge","#d3173a",[69,79,93]],["Practice","#ff7fa5",[47,48,67]]]},ct:"Training gradient (post survey). Points read from the graphical abstract.",
+ notes:["Each extra training: +12.8 knowledge and +11.9 practice points (adjusted).","Referral among those trained on guidelines: 76% vs 38% untrained.","Main barriers (incentives, transport costs) did not change."],slot:"abstractVolunteers"}];
+const MIS={dom:[["Neglect and abandonment",27.1],["Non-consented care",24.7],["Privacy and dignity violations",23.5],["Physical / verbal abuse",14.4],["Discrimination",8.6]],
+ risk:[["No birth companion","1.83","1.44–2.33"],["Labour over 12 hours","1.41","1.19–1.68"],["Average household economic status","1.39","1.13–1.71"],["Poor household economic status","1.37","1.07–1.75"],["Emergency delivery","1.20","1.03–1.40"]],
+ pro:[["University education or higher","0.83","0.71–0.98"],["Health centre vs government hospital","0.76","0.62–0.93"]],
+ pri:["Allow a companion of choice","Protect privacy and dignity","Explain procedures and obtain consent","Create accessible complaint mechanisms and support health workers"]};
+const cnt=(v,dec)=>`<span data-c="${v}" data-d="${dec||0}">0</span>`;
+function renderEv(i){
+ document.querySelectorAll("#tabs button").forEach((b,k)=>b.classList.toggle("on",k==i));
+ const o=$("#evb");let h;
+ if(i<EV.length){const e=EV[i];
+  h=`<div class="ev"><h3>${e.title}</h3><div class="meta" style="justify-content:flex-start;margin:0 0 6px">${e.chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div><p style="color:#7a3a4a">Intervention: ${e.int}</p>
+  <div class="two" style="margin-top:20px"><div class="cd"><h4 style="color:var(--deep)">Pre → post</h4>${e.bars.map(b=>`<div class="pp"><b>${b[0]}</b><div class="l"><div class="track"><div class="fill pre" data-w="${b[1]}"></div></div><span>${pc(b[1])}</span></div><div class="l"><div class="track"><div class="fill" data-w="${b[2]}"></div></div><b style="color:var(--red)">${cnt(b[2],1)}%</b></div></div>`).join("")}
+  <div style="margin-top:12px">${e.rows.map(r=>`<div class="rowx"><span>${r[0]}</span><span><i>${r[1]}%</i>→ ${cnt(r[2])}%</span></div>`).join("")}</div></div>
+  <div class="cd">${e.chart?`<h4 style="color:var(--deep)">${e.ct.split(".")[0]}</h4>${chart(e.chart)}<small style="color:#a56">${e.ct.split(". ")[1]||""}</small>`:`<h4 style="color:var(--deep)">Facility level (n = 14)</h4><div class="stats" style="grid-template-columns:1fr;margin-top:10px">${e.big.map(b=>`<div class="stat" style="padding:16px"><div class="n" style="font-size:2.2rem">${b[0]}</div><p>${b[1]}</p></div>`).join("")}</div>`}
+  <ul class="notes">${e.notes.map(n=>`<li>${n}</li>`).join("")}</ul></div></div></div>`;
+ }else{const m=MIS;
+  h=`<div class="ev"><h3>Mistreatment during childbirth · Northern State</h3><div class="meta" style="justify-content:flex-start;margin:0 0 20px"><span class="chip">Community survey, Apr–Sep 2026</span><span class="chip">634 women aged 16+</span><span class="chip">30 villages / neighbourhoods</span><span class="chip">Birth in previous 6 months</span><span class="chip">571 facility deliveries analysed</span></div>
+  <div class="two"><div><div class="hot"><div class="n">${cnt(57.3,1)}%</div><p>reported at least one form of mistreatment during facility-based childbirth (95% CI 52.3–62.2)</p></div>
+  <div class="cd" style="margin-top:18px"><h4 style="color:var(--deep)">Most reported domains</h4>${m.dom.map(d=>`<div class="pp"><div class="l"><span>${d[0]}</span><b style="color:var(--red)">${d[1]}%</b></div><div class="track"><div class="fill" data-w="${d[1]*3}"></div></div></div>`).join("")}
+  <p style="margin-top:8px">Knowledge score: median 8/14 · Attitude score: median 50/60 (strongly supportive)</p></div>
+  <div class="cd" style="margin-top:18px;text-align:center"><div class="ring" data-ring="29"><div>29%</div></div>knew the right to complain</div></div>
+  <div class="cd"><h4 style="color:var(--deep)">Higher mistreatment (adjusted prevalence ratio)</h4>${m.risk.map(r=>`<div class="apr"><div>${r[0]}<div class="track"><div class="fill" data-w="${r[1]/2*100}"></div></div></div><b style="color:var(--red)">${r[1]}<br><small style="font-weight:400">${r[2]}</small></b></div>`).join("")}
+  <h4 style="color:#2a8a6b;margin-top:18px">Protective factors</h4>${m.pro.map(r=>`<div class="apr"><div>${r[0]}<div class="track"><div class="fill pro" data-w="${r[1]/2*100}"></div></div></div><b style="color:#2a8a6b">${r[1]}<br><small style="font-weight:400">${r[2]}</small></b></div>`).join("")}
+  <div class="hot" style="margin-top:18px;padding:16px"><b>Adolescents aged 16–19: ${cnt(78.8,1)}%</b> highest observed prevalence</div></div></div>
+  <div class="pri">${m.pri.map(p=>`<div>${p}</div>`).join("")}</div></div>`;}
+ o.innerHTML=h;
+ const sl=$("#evslot");sl.dataset.slot=i<EV.length?EV[i].slot:"abstractMistreatment";fillSlots();
+ setTimeout(()=>{o.querySelectorAll(".fill").forEach(f=>f.style.width=Math.min(f.dataset.w,100)+"%");o.querySelectorAll("svg.ch").forEach(s=>s.classList.add("go"));
+  o.querySelectorAll("[data-ring]").forEach(r=>{let v=0;const t=setInterval(()=>{v+=1;r.style.setProperty("--v",v);if(v>=+r.dataset.ring)clearInterval(t)},20)});
+  o.querySelectorAll("[data-c]").forEach(n=>{const to=+n.dataset.c,d=+n.dataset.d,s=performance.now();(function f(now){const p=Math.min((now-s)/1500,1);n.textContent=(to*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s)})},80);
+}
+$("#tabs").innerHTML=[...EV.map(e=>e.tab),"Childbirth mistreatment"].map((t,i)=>`<button onclick="renderEv(${i})">${t}</button>`).join("");
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){renderEv(0);ob.disconnect()}},{threshold:.15}).observe($("#evb"));
+
+/* ===== sliders ===== */
+document.addEventListener("click",e=>{const b=e.target.closest(".sb");if(!b)return;const t=b.parentElement.querySelector(".trk");t.scrollBy({left:(b.classList.contains("nx")?1:-1)*t.clientWidth*.85,behavior:"smooth"})});
+setInterval(()=>document.querySelectorAll(".sl.auto:not(:hover)").forEach(el=>{const t=el.querySelector(".trk");if(t.scrollLeft+t.clientWidth>=t.scrollWidth-6)t.scrollTo({left:0,behavior:"smooth"});else t.scrollBy({left:t.clientWidth*.6,behavior:"smooth"})}),4500);
+
+fillSlots();
+
+/* motion */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;const t=e.target;t.classList.add("in","on");
+ const n=t.querySelector("[data-to]");
+ if(n){const to=+n.dataset.to,s=performance.now();(function f(now){const p=Math.min((now-s)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}
+ io.unobserve(t);
+}),{threshold:.2});
+document.querySelectorAll(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)});
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+ document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%");
+ let v=0;const d=$("#don");const t=setInterval(()=>{v+=2;d.style.setProperty("--v",Math.min(v,60.4));if(v>=60)clearInterval(t)},25);
+ bio.disconnect()}}),{threshold:.3});bio.observe($("#bars"));
+addEventListener("scroll",()=>{
+ const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+ $("#bar").style.width=p*100+"%";
+ const tl=$("#tl"),r=tl.getBoundingClientRect();
+ tl.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)));
+},{passive:true});
+</script>
+</body>
+</html>
